@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="POST">
+    <div class="mb-3">
+        <label>Task Title:</label>
+        <input type="text" name="title" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Due Date:</label>
+        <input type="date" name="due_date" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Add Task</button>
+</form>
+{% endblock %}

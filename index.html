@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{{ url_for('add_task') }}" class="btn btn-success mb-3">Add Task</a>
+<a href="{{ url_for('delete_completed') }}" class="btn btn-danger mb-3">Delete Completed</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Title</th><th>Due Date</th><th>Status</th><th>Action</th>
+    </tr>
+    {% for task in tasks %}
+    <tr>
+        <td>{{ task.title }}</td>
+        <td>{{ task.due_date.strftime('%Y-%m-%d') }}</td>
+        <td>
+            {% if task.is_done %}
+                ✅ Done
+            {% else %}
+                ⏳ Pending
+            {% endif %}
+        </td>
+        <td>
+            <a href="{{ url_for('toggle_task', id=task.id) }}" class="btn btn-warning btn-sm">
+                {% if task.is_done %}Mark Undone{% else %}Mark Done{% endif %}
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
